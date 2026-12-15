@@ -8,4 +8,5 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 {
     public DbSet<Hizmet> Hizmetler { get; set; }
     public DbSet<Veteriner> Veterinerler { get; set; }
+    public DbSet<EvcilHayvan> EvcilHayvanlar { get; set; }
 }
