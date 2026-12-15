@@ -213,6 +213,33 @@ namespace VeterinerKlinik.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("VeterinerKlinik.Models.AsiKaydi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("AsiAdi")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EvcilHayvanId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("SonrakiDozTarihi")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("YapildigiTarih")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EvcilHayvanId");
+
+                    b.ToTable("AsiKayitlari");
+                });
+
             modelBuilder.Entity("VeterinerKlinik.Models.EvcilHayvan", b =>
                 {
                     b.Property<int>("Id")
@@ -341,6 +368,17 @@ namespace VeterinerKlinik.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("VeterinerKlinik.Models.AsiKaydi", b =>
+                {
+                    b.HasOne("VeterinerKlinik.Models.EvcilHayvan", "EvcilHayvan")
+                        .WithMany()
+                        .HasForeignKey("EvcilHayvanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EvcilHayvan");
                 });
 #pragma warning restore 612, 618
         }
