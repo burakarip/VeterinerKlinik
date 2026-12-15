@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,8 @@ using VeterinerKlinik.Models;
 
 namespace VeterinerKlinik.Controllers
 {
-    public class HizmetlerController : Controller
+    [Authorize(Roles = "Admin")]
+public class HizmetlerController : Controller
     {
         private readonly ApplicationDbContext _context;
 
