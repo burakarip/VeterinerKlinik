@@ -309,6 +309,16 @@ namespace VeterinerKlinik.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Eposta")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<TimeOnly>("MesaiBaslangic")
+                        .HasColumnType("TEXT");
+
+                    b.Property<TimeOnly>("MesaiBitis")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("UzmanlikAlani")
                         .IsRequired()
                         .HasMaxLength(150)

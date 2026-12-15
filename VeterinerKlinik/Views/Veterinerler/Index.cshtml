@@ -18,6 +18,15 @@
             <th>
                 @Html.DisplayNameFor(model => model.UzmanlikAlani)
             </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Eposta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MesaiBaslangic)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MesaiBitis)
+            </th>
             <th></th>
         </tr>
     </thead>
@@ -29,6 +38,15 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.UzmanlikAlani)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Eposta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MesaiBaslangic)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MesaiBitis)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
