@@ -1,0 +1,50 @@
+@model VeterinerKlinik.Models.Randevu
+
+@{
+    ViewData["Title"] = "Randevu Detayı";
+    var yonetici = User.IsInRole("Admin") || User.IsInRole("Veteriner");
+}
+
+<h1>Randevu Detayı</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Evcil Hayvan</dt>
+    <dd class="col-sm-9">@Model.EvcilHayvan?.Ad</dd>
+    <dt class="col-sm-3">Hizmet</dt>
+    <dd class="col-sm-9">@Model.Hizmet?.Ad</dd>
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner?.AdSoyad</dd>
+    <dt class="col-sm-3">Zaman</dt>
+    <dd class="col-sm-9">@Model.Baslangic.ToString("dd.MM.yyyy HH:mm") - @Model.Bitis.ToString("HH:mm")</dd>
+    <dt class="col-sm-3">Süre (dk)</dt>
+    <dd class="col-sm-9">@Model.SureDakika</dd>
+    <dt class="col-sm-3">Ücret (₺)</dt>
+    <dd class="col-sm-9">@Model.Ucret.ToString("N2")</dd>
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.Durum</dd>
+    <dt class="col-sm-3">Muayene Notu</dt>
+    <dd class="col-sm-9">@Model.MuayeneNotu</dd>
+</dl>
+
+@if (yonetici && Model.Durum == VeterinerKlinik.Models.RandevuDurumu.Onaylandi)
+{
+    <form asp-action="Tamamla" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="form-group mb-3">
+            <label for="muayeneNotu">Muayene Notu</label>
+            <textarea id="muayeneNotu" name="muayeneNotu" class="form-control" rows="4" maxlength="1000" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Randevuyu Tamamla</button>
+    </form>
+}
+
+<p class="mt-3"><a asp-action="Index">Listeye dön</a></p>

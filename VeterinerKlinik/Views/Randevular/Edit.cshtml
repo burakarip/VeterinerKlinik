@@ -1,0 +1,30 @@
+@model VeterinerKlinik.Models.Randevu
+
+@{
+    ViewData["Title"] = "Randevu Saatini Değiştir";
+}
+
+<h1>Randevu Saatini Değiştir</h1>
+
+<p>@Model.EvcilHayvan?.Ad - @Model.Hizmet?.Ad - @Model.Veteriner?.AdSoyad (@Model.SureDakika dk)</p>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="Baslangic" class="control-label"></label>
+                <input asp-for="Baslangic" class="form-control" />
+                <span asp-validation-for="Baslangic" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Kaydet" class="btn btn-primary" />
+                <a asp-action="Index">Listeye dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

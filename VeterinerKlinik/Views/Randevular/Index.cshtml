@@ -1,0 +1,71 @@
+@model IEnumerable<VeterinerKlinik.Models.Randevu>
+
+@{
+    ViewData["Title"] = "Randevular";
+    var yonetici = User.IsInRole("Admin") || User.IsInRole("Veteriner");
+    var uyeIslemi = User.IsInRole("Admin") || !User.IsInRole("Veteriner");
+}
+
+<h1>Randevular</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p><a asp-action="Create">Yeni Randevu</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Zaman</th>
+            <th>Evcil Hayvan</th>
+            <th>Hizmet</th>
+            <th>Veteriner</th>
+            <th>Süre (dk)</th>
+            <th>Ücret (₺)</th>
+            <th>Durum</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@r.EvcilHayvan?.Ad</td>
+                <td>@r.Hizmet?.Ad</td>
+                <td>@r.Veteriner?.AdSoyad</td>
+                <td>@r.SureDakika</td>
+                <td>@r.Ucret.ToString("N2")</td>
+                <td>@r.Durum</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@r.Id">Detay</a>
+                    @if (uyeIslemi && r.Durum == VeterinerKlinik.Models.RandevuDurumu.Bekliyor)
+                    {
+                        <span> | </span><a asp-action="Edit" asp-route-id="@r.Id">Saati Değiştir</a>
+                    }
+                    @if (yonetici && r.Durum == VeterinerKlinik.Models.RandevuDurumu.Bekliyor)
+                    {
+                        <form asp-action="Karar" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@r.Id" />
+                            <button type="submit" name="onayla" value="true" class="btn btn-sm btn-success">Onayla</button>
+                            <button type="submit" name="onayla" value="false" class="btn btn-sm btn-danger">Reddet</button>
+                        </form>
+                    }
+                    @if (uyeIslemi && (User.IsInRole("Admin") || r.Durum == VeterinerKlinik.Models.RandevuDurumu.Bekliyor))
+                    {
+                        <form asp-action="Sil" method="post" class="d-inline" onsubmit="return confirm('Randevu silinsin mi?');">
+                            <input type="hidden" name="id" value="@r.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
