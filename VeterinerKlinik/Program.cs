@@ -82,6 +82,8 @@ else
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseMiddleware<VeterinerKlinik.Services.RolAtamaMiddleware>();
+app.UseMiddleware<VeterinerKlinik.Services.RolAtamaMiddleware>();
 
 app.UseAuthorization();
 

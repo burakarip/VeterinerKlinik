@@ -26,6 +26,17 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="Randevular" asp-action="Index">Randevular</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlar</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a></li>
+                    }
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a></li>
+                    }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
