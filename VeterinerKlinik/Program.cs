@@ -22,6 +22,7 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     })
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.AddScoped<VeterinerKlinik.Services.RandevuServisi>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
