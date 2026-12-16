@@ -27,9 +27,13 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
-// Roller ve admin hesabı uygulama açılırken oluşturulur
+// Uygulama açılırken: veritabanını güncelle, rolleri ve admin hesabını oluştur,
+// veteriner kayıtlarını aynı e-postalı hesaplarla eşleştir
 using (var scope = app.Services.CreateScope())
 {
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await db.Database.MigrateAsync();
+
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
 
@@ -50,6 +54,16 @@ using (var scope = app.Services.CreateScope())
         if (sonuc.Succeeded)
         {
             await userManager.AddToRoleAsync(admin, "Admin");
+        }
+    }
+
+    foreach (var veteriner in await db.Veterinerler.ToListAsync())
+    {
+        if (string.IsNullOrWhiteSpace(veteriner.Eposta)) continue;
+        var hesap = await userManager.FindByEmailAsync(veteriner.Eposta);
+        if (hesap != null && !await userManager.IsInRoleAsync(hesap, "Veteriner"))
+        {
+            await userManager.AddToRoleAsync(hesap, "Veteriner");
         }
     }
 }
