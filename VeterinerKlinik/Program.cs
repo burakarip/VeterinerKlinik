@@ -24,6 +24,7 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddEntityFrameworkStores<ApplicationDbContext>();
 VeterinerKlinik.Services.ApiAyarlari.ApiCerezAyarlari(builder.Services);
 builder.Services.AddScoped<VeterinerKlinik.Services.RandevuServisi>();
+VeterinerKlinik.Services.McpAyarlari.McpHizmetleriniEkle(builder.Services);
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -81,6 +82,8 @@ else
     app.UseHsts();
 }
 
+app.UseStatusCodePages("text/plain; charset=utf-8", "Hata {0}: Kayıt bulunamadı veya bu kayda erişim yetkiniz yok.");
+app.UseStatusCodePages("text/plain; charset=utf-8", "Hata {0}: Kayıt bulunamadı veya bu kayda erişim yetkiniz yok.");
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseMiddleware<VeterinerKlinik.Services.RolAtamaMiddleware>();
@@ -98,4 +101,5 @@ app.MapControllerRoute(
 app.MapRazorPages()
    .WithStaticAssets();
 
+VeterinerKlinik.Services.McpAyarlari.McpUcunuEslestir(app);
 app.Run();

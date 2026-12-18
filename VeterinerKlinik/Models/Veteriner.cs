@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace VeterinerKlinik.Models;
 
@@ -28,6 +29,11 @@ public class Veteriner : IValidatableObject
     [DataType(DataType.Time)]
     [Display(Name = "Mesai Bitişi")]
     public TimeOnly MesaiBitis { get; set; }
+
+    // Hekimin verebildiği hizmetler (çoka çok ilişki)
+    [ValidateNever]
+    [Display(Name = "Verdiği Hizmetler")]
+    public List<Hizmet> Hizmetler { get; set; } = new();
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

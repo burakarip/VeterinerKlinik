@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "MCP Anahtarım";
+    var olusturma = (DateTime?)ViewBag.Olusturma;
+}
+
+<h1>MCP Anahtarım</h1>
+
+@if (TempData["YeniAnahtar"] != null)
+{
+    <div class="alert alert-warning">
+        <p>Yeni anahtarınız (bir daha gösterilmeyecek, şimdi kopyalayın):</p>
+        <pre><code>@TempData["YeniAnahtar"]</code></pre>
+    </div>
+}
+
+<p>MCP adresi: <code>@ViewBag.Adres</code></p>
+
+@if (olusturma != null)
+{
+    <p>Mevcut anahtarınız @olusturma.Value.ToString("dd.MM.yyyy HH:mm") tarihinde oluşturuldu.</p>
+}
+else
+{
+    <p>Henüz bir anahtarınız yok.</p>
+}
+
+<form asp-action="Olustur" method="post">
+    <button type="submit" class="btn btn-primary">@(olusturma == null ? "Anahtar Oluştur" : "Yeni Anahtar Oluştur (eskisi geçersiz olur)")</button>
+</form>
+
+<p class="mt-3">İstemci bağlantısında şu başlığı gönderin: <code>Authorization: Bearer &lt;anahtar&gt;</code></p>

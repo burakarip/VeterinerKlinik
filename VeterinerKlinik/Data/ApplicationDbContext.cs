@@ -11,4 +11,5 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<EvcilHayvan> EvcilHayvanlar { get; set; }
     public DbSet<AsiKaydi> AsiKayitlari { get; set; }
     public DbSet<Randevu> Randevular { get; set; }
+    public DbSet<McpAnahtari> McpAnahtarlari { get; set; }
 }

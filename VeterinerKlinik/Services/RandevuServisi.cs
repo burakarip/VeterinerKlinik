@@ -21,7 +21,7 @@ public record RandevuSonucu(SonucTuru Tur, string Mesaj, Randevu? Randevu = null
     public bool Basarili => Tur == SonucTuru.Basarili;
 }
 
-public class RandevuServisi
+public partial class RandevuServisi
 {
     private readonly ApplicationDbContext _context;
 
@@ -126,11 +126,20 @@ public class RandevuServisi
             return new RandevuSonucu(SonucTuru.Bulunamadi, "Hizmet bulunamadı.");
         }
 
-        var veteriner = await _context.Veterinerler.FindAsync(veterinerId);
+        var veteriner = await _context.Veterinerler.Include(v => v.Hizmetler).FirstOrDefaultAsync(v => v.Id == veterinerId);
         if (veteriner == null)
         {
             return new RandevuSonucu(SonucTuru.Bulunamadi, "Veteriner bulunamadı.");
         }
+
+        if (!veteriner.Hizmetler.Any(h => h.Id == hizmet.Id))
+
+        {
+
+            return new RandevuSonucu(SonucTuru.GecersizIstek, veteriner.AdSoyad + " bu hizmeti vermemektedir. Lütfen hizmeti veren bir veteriner seçin.");
+
+        }
+
 
         var uygunsuz = await UygunlukKontrolAsync(veteriner, hizmet.SureDakika, baslangic, 0);
         if (uygunsuz != null)

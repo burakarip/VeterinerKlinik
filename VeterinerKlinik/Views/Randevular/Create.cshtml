@@ -21,6 +21,7 @@
             <div class="form-group mb-3">
                 <label asp-for="VeterinerId" class="control-label"></label>
                 <select asp-for="VeterinerId" class="form-control" asp-items="ViewBag.VeterinerId"></select>
+                <div class="form-text">Yalnızca seçilen hizmeti veren veterinerler listelenir.</div>
             </div>
             <div class="form-group mb-3">
                 <label asp-for="Baslangic" class="control-label"></label>
@@ -37,4 +38,40 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        const hizmetSecimi = document.getElementById('HizmetId');
+        const veterinerSecimi = document.getElementById('VeterinerId');
+
+        // Seçilen hizmeti veren veterinerleri REST API'den çekip listeyi yeniler
+        async function veterinerleriYukle() {
+            const oncekiSecim = veterinerSecimi.value;
+            const yanit = await fetch('/api/veterinerler?hizmetId=' + hizmetSecimi.value);
+            if (!yanit.ok) {
+                return;
+            }
+            const liste = await yanit.json();
+            veterinerSecimi.innerHTML = '';
+
+            if (liste.length === 0) {
+                const bos = document.createElement('option');
+                bos.value = '';
+                bos.textContent = 'Bu hizmeti veren veteriner yok';
+                veterinerSecimi.appendChild(bos);
+                return;
+            }
+
+            for (const v of liste) {
+                const secenek = document.createElement('option');
+                secenek.value = v.id;
+                secenek.textContent = v.adSoyad + ' - ' + v.uzmanlikAlani + ' (' + v.mesaiBaslangic + '-' + v.mesaiBitis + ')';
+                if (String(v.id) === oncekiSecim) {
+                    secenek.selected = true;
+                }
+                veterinerSecimi.appendChild(secenek);
+            }
+        }
+
+        hizmetSecimi.addEventListener('change', veterinerleriYukle);
+        veterinerleriYukle();
+    </script>
 }

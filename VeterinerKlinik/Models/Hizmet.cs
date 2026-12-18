@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace VeterinerKlinik.Models;
 
@@ -18,4 +19,8 @@ public class Hizmet
     [Range(0, 100000, ErrorMessage = "Ücret geçersiz.")]
     [Display(Name = "Ücret (₺)")]
     public decimal Ucret { get; set; }
+
+    // Bu hizmeti verebilen veteriner hekimler (çoka çok ilişki)
+    [ValidateNever]
+    public List<Veteriner> Veterinerler { get; set; } = new();
 }

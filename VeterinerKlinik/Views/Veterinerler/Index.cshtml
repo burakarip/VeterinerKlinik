@@ -1,59 +1,39 @@
 @model IEnumerable<VeterinerKlinik.Models.Veteriner>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Veterinerler";
 }
 
-<h1>Index</h1>
+<h1>Veterinerler</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+<p><a asp-action="Create">Yeni Veteriner</a></p>
+
 <table class="table">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.AdSoyad)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.UzmanlikAlani)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Eposta)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.MesaiBaslangic)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.MesaiBitis)
-            </th>
+            <th>Ad Soyad</th>
+            <th>Uzmanlık Alanı</th>
+            <th>E-posta</th>
+            <th>Mesai</th>
+            <th>Verdiği Hizmetler</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.AdSoyad)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.UzmanlikAlani)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Eposta)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.MesaiBaslangic)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.MesaiBitis)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.AdSoyad</td>
+                <td>@item.UzmanlikAlani</td>
+                <td>@item.Eposta</td>
+                <td>@item.MesaiBaslangic.ToString("HH:mm") - @item.MesaiBitis.ToString("HH:mm")</td>
+                <td>@string.Join(", ", item.Hizmetler.Select(h => h.Ad))</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Düzenle</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detay</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
