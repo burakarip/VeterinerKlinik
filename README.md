@@ -1,6 +1,7 @@
 # Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
 - Öğrenci No: b241200019
+- Ders Grubu: 1. Öğretim B
 - Ad Soyad: Burak Eren Karip
 - GitHub: https://github.com/burakarip/VeterinerKlinik
 
@@ -134,7 +135,21 @@ Başkasının kaydına adres çubuğunda numara değiştirerek erişmeye çalı�
 
 ## Ekran Görüntüleri
 
-<!-- Ekran görüntüleri buraya eklenecek -->
+Arayüz ve Yetkilendirme
+<img width="1470" height="866" alt="Ekran Resmi 2026-12-17 23 29 42" src="https://github.com/user-attachments/assets/0b607637-c6a5-4030-b7ac-c0df44f5988d" />
+<img width="1470" height="866" alt="Ekran Resmi 2026-12-17 23 27 46" src="https://github.com/user-attachments/assets/d7ca09c4-ab75-44f7-95ae-023ea4e2f0b9" />
+<img width="572" height="160" alt="Ekran Resmi 2026-12-17 23 19 27" src="https://github.com/user-attachments/assets/a0b5d660-d55b-4522-9806-dbe6b40dc3da" />
+<img width="1470" height="837" alt="Ekran Resmi 2026-12-17 23 16 03" src="https://github.com/user-attachments/assets/8c7f04bc-4da3-402a-83bc-e95270638467" />
+<img width="1470" height="834" alt="Ekran Resmi 2026-12-17 23 15 38" src="https://github.com/user-attachments/assets/9fb963db-33a6-46b1-939d-d1a548dd5aa5" />
+<img width="1470" height="837" alt="Ekran Resmi 2026-12-17 23 14 53" src="https://github.com/user-attachments/assets/079af56c-801c-42f2-9902-74d2ab549551" />
+
+MCP Sunucusu
+<img width="1470" height="830" alt="Ekran Resmi 2026-12-18 17 31 26" src="https://github.com/user-attachments/assets/0753c9c5-84d0-4cf0-b5f6-15282f51baad" />
+<img width="1470" height="832" alt="Ekran Resmi 2026-12-18 17 30 44" src="https://github.com/user-attachments/assets/5ff05a4e-9e7a-4c79-b136-c2ce8b2f5bae" />
+<img width="1470" height="831" alt="Ekran Resmi 2026-12-18 17 30 37" src="https://github.com/user-attachments/assets/f4cc163e-9e84-4add-8114-59e0c9cc3783" />
+<img width="1470" height="832" alt="Ekran Resmi 2026-12-18 17 29 25" src="https://github.com/user-attachments/assets/ea2b2416-0f93-44d5-8c97-41be44b16ce4" />
+
+
 
 ## REST API
 
